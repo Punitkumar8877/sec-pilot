@@ -1,0 +1,13 @@
+# SecPilot authorization scope
+# -----------------------------------------------------------------------------
+# Network tools (check_website, check_ports) ONLY run against targets listed
+# here. List ONLY systems you own or have WRITTEN permission to test.
+# Scanning other people's systems is illegal in most countries.
+#
+# Entries can be:  domain (covers subdomains) | IP | CIDR range
+authorized_targets:
+  - localhost
+  - 127.0.0.1
+  # - example.com          # <- replace with your domain
+  # - 203.0.113.10         # <- your server IP
+  # - 10.0.0.0/24          # <- your office/home network

@@ -1,0 +1,63 @@
+{
+  "enabledMcpjsonServers": [
+    "secpilot"
+  ],
+  "permissions": {
+    "allow": [
+      "mcp__secpilot__scan_secrets",
+      "mcp__secpilot__scan_code",
+      "mcp__secpilot__audit_dependencies",
+      "mcp__secpilot__audit_config",
+      "mcp__secpilot__audit_local_host",
+      "mcp__secpilot__analyze_logs",
+      "mcp__secpilot__lookup_vulnerability",
+      "mcp__secpilot__check_dns_email",
+      "Bash(semgrep scan:*)",
+      "Bash(bandit:*)",
+      "Bash(gitleaks detect:*)",
+      "Bash(trivy fs:*)",
+      "Bash(trivy config:*)",
+      "Bash(checkov:*)",
+      "Bash(pip-audit:*)",
+      "Bash(npm audit:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(python -m secpilot scan:*)",
+      "Bash(python -m secpilot secrets:*)",
+      "Bash(python -m secpilot code:*)",
+      "Bash(python -m secpilot deps:*)",
+      "Bash(python -m secpilot config:*)",
+      "Bash(python -m secpilot host:*)",
+      "Bash(python -m secpilot logs:*)",
+      "Bash(python -m secpilot cve:*)",
+      "Bash(python -m secpilot dns:*)",
+      "Bash(python3 -m secpilot scan:*)",
+      "Bash(python3 -m secpilot secrets:*)",
+      "Bash(python3 -m secpilot code:*)",
+      "Bash(python3 -m secpilot deps:*)",
+      "Bash(python3 -m secpilot config:*)",
+      "Bash(python3 -m secpilot host:*)",
+      "Bash(python3 -m secpilot logs:*)",
+      "Bash(python3 -m secpilot cve:*)",
+      "Bash(python3 -m secpilot dns:*)"
+    ],
+    "ask": [
+      "mcp__secpilot__check_website",
+      "mcp__secpilot__check_ports",
+      "mcp__secpilot__scan_vulnerabilities",
+      "Bash(python -m secpilot vulnscan:*)",
+      "Bash(python3 -m secpilot vulnscan:*)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/id_rsa*)",
+      "Read(**/id_ed25519*)",
+      "Read(**/.aws/credentials)",
+      "Edit(scope.yaml)",
+      "Write(scope.yaml)"
+    ]
+  }
+}

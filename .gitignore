@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.egg-info/
+reports/*
+!reports/.gitkeep
+.env
+.env.*
+!examples/vulnerable-demo/.env
+secpilot.zip
+# written by setup.ps1 / setup.sh with this machine's venv path
+.mcp.json

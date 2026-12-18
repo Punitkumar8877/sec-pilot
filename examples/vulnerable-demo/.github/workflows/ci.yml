@@ -1,0 +1,10 @@
+on: [pull_request_target, issues]
+permissions: write-all
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.pull_request.head.sha }}" }
+      - uses: someorg/some-action@v1
+      - run: echo "${{ github.event.issue.title }}"

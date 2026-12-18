@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secpilot"
+version = "0.1.0"
+description = "Defensive security copilot: Claude agent + MCP tools for code, infra, network and incident response"
+requires-python = ">=3.10"
+dependencies = ["anthropic>=2.21", "mcp>=1.9", "pyyaml>=6.0", "reportlab>=4.0", "certifi"]
+
+[project.optional-dependencies]
+extra = ["semgrep", "bandit", "pip-audit"]
+
+[project.scripts]
+secpilot = "secpilot.__main__:main"
+
+[tool.setuptools]
+packages = ["secpilot", "secpilot.tools"]

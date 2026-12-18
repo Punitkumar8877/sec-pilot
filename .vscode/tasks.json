@@ -1,0 +1,102 @@
+{
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "path",
+      "type": "promptString",
+      "description": "Folder or file to scan",
+      "default": "${workspaceFolder}"
+    },
+    {
+      "id": "log",
+      "type": "promptString",
+      "description": "Log file or folder",
+      "default": "/var/log/auth.log"
+    },
+    {
+      "id": "target",
+      "type": "promptString",
+      "description": "Domain / URL / host (must be in scope.yaml)"
+    },
+    {
+      "id": "cve",
+      "type": "promptString",
+      "description": "CVE id or keywords",
+      "default": "CVE-2024-6387"
+    }
+  ],
+  "tasks": [
+    {
+      "label": "SecPilot: vulnerability scan (in-scope target)",
+      "type": "shell",
+      "command": "${config:python.defaultInterpreterPath} -m secpilot vulnscan \"${input:target}\" --export reports/vulnscan.html",
+      "problemMatcher": []
+    },
+    {
+      "label": "SecPilot: open scanner dashboard",
+      "type": "shell",
+      "command": "${config:python.defaultInterpreterPath} -m secpilot dashboard",
+      "problemMatcher": [],
+      "isBackground": true
+    },
+    {
+      "label": "SecPilot: start practice lab (fake vulnerable services)",
+      "type": "shell",
+      "command": "${config:python.defaultInterpreterPath} examples/vuln-lab.py",
+      "problemMatcher": [],
+      "isBackground": true
+    },
+    {
+      "label": "SecPilot: full scan (secrets+code+deps+config)",
+      "type": "shell",
+      "command": "${config:python.defaultInterpreterPath} -m secpilot scan \"${input:path}\"",
+      "problemMatcher": []
+    },
+    {
+      "label": "SecPilot: secrets scan",
+      "type": "shell",
+      "command": "${config:python.defaultInterpreterPath} -m secpilot secrets \"${input:path}\"",
+      "problemMatcher": []
+    },
+    {
+      "label": "SecPilot: harden this machine",
+      "type": "shell",
+      "command": "${config:python.defaultInterpreterPath} -m secpilot host",
+      "problemMatcher": []
+    },
+    {
+      "label": "SecPilot: analyze logs",
+      "type": "shell",
+      "command": "${config:python.defaultInterpreterPath} -m secpilot logs \"${input:log}\"",
+      "problemMatcher": []
+    },
+    {
+      "label": "SecPilot: CVE lookup",
+      "type": "shell",
+      "command": "${config:python.defaultInterpreterPath} -m secpilot cve ${input:cve}",
+      "problemMatcher": []
+    },
+    {
+      "label": "SecPilot: website check (in-scope)",
+      "type": "shell",
+      "command": "${config:python.defaultInterpreterPath} -m secpilot web \"${input:target}\"",
+      "problemMatcher": []
+    },
+    {
+      "label": "SecPilot: DNS / email spoofing check",
+      "type": "shell",
+      "command": "${config:python.defaultInterpreterPath} -m secpilot dns \"${input:target}\"",
+      "problemMatcher": []
+    },
+    {
+      "label": "SecPilot: chat with AI agent",
+      "type": "shell",
+      "command": "${config:python.defaultInterpreterPath} -m secpilot chat -w \"${input:path}\"",
+      "problemMatcher": [],
+      "presentation": {
+        "focus": true,
+        "panel": "dedicated"
+      }
+    }
+  ]
+}
