@@ -10,6 +10,7 @@ Use it as a set of tools inside Claude Code, as a standalone AI agent, or as a p
 ![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-555)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-MCP%20server-D97757)
 ![Use](https://img.shields.io/badge/use-defensive%20only-2EA44F)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 [Quick start](#-quick-start) · [What it checks](#-what-it-checks) · [Claude Code](#1-claude-code-in-vs-code-recommended) · [AI agent](#2-standalone-ai-agent) · [CLI](#3-plain-scanner-no-ai-works-in-ci) · [Vulnerability scanner](#-vulnerability-scanner) · [Extending](#-extending-it)
 
@@ -284,3 +285,7 @@ Add a check in `secpilot/tools/<name>.py` that returns `report(...)` (see `findi
 > SecPilot is for **defensive** work on systems you own or are authorized to assess. Scanning other people's systems without permission is illegal in most countries.
 
 Pattern-based results are **leads, not proof**. Confirm them before acting, and never treat "no findings" as "secure".
+
+## 📄 License
+
+[MIT](LICENSE): free to use, change and share, with no warranty.
